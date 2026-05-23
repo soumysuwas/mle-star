@@ -1,0 +1,7 @@
+name: mle-star
+channels:
+  - https://repo.anaconda.com/pkgs/main
+  - https://repo.anaconda.com/pkgs/r
+dependencies:
+  - python=3.12
+prefix: /raid/ai24mtech14001/miniconda3/envs/mle-star

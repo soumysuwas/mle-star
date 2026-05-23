@@ -1,0 +1,38 @@
+Problem Statement:
+This is a time series forecasting problem. You are provided with a dataset containing daily rainfall measurements. The goal is to build a model that can accurately predict the amount of rainfall for a future day given the historical data.
+
+Dataset:
+The dataset is divided into two files: train.csv and test.csv.
+
+train.csv: Contains historical daily rainfall data from January 1, 2014, to December 31, 2023. This data should be used to train your model.
+
+test.csv: Contains daily rainfall data for the year 2024. This data should be used to evaluate the performance of your trained model.
+
+Each file has the following columns:
+
+Date: The date of the measurement (DD/MM/YY).
+
+Rainfall: The recorded rainfall in millimeters for that day. This is the target variable you need to predict.
+
+Goal:
+The primary objective is to develop the most accurate predictive model possible by exploring a comprehensive range of techniques. Your goal is to forecast the 'Rainfall' for the dates in test.csv, aiming to achieve the lowest possible prediction error by identifying the best-performing approach.
+
+Suggested Approaches:
+To find the optimal solution, you are encouraged to experiment with a diverse set of modeling strategies. Consider the following, from simple baselines to cutting-edge methods:
+
+Classical Time Series Models: Establish a baseline with models like ARIMA, SARIMA, or Exponential Smoothing.
+
+Machine Learning Models: Explore gradient boosting models like LightGBM or XGBoost. This will likely require feature engineering based on the Date column (e.g., creating features for the day of the week, month, year, or season).
+
+Deep Learning Models: Implement sequential models such as LSTMs, GRUs, or Transformer-based architectures, which are powerful for capturing temporal dependencies.
+
+State-of-the-Art (SOTA) Foundation Models: For the most advanced approach, investigate the use of pre-trained foundation models for time series forecasting, such as TimesFM, to see if they can provide superior performance.
+
+Evaluation Metrics:
+The performance of your model will be evaluated based on the following metrics, which are well-suited for regression and forecasting tasks:
+
+Mean Absolute Error (MAE): This metric measures the average absolute difference between the predicted and actual rainfall values. It gives a straightforward interpretation of the average prediction error in the original units (millimeters). A lower MAE indicates a better fit.
+
+Root Mean Squared Error (RMSE): This is the square root of the average of squared differences between prediction and actual observation. It penalizes larger errors more heavily than MAE and is one of the most popular metrics for regression tasks. A lower RMSE indicates a better fit.
+
+Your solution should be a script that loads the training data, builds a model, makes predictions on the test data, and reports the MAE and RMSE scores for your best model.

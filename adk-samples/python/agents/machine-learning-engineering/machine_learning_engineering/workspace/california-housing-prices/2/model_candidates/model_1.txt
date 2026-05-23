@@ -1,0 +1,23 @@
+## Model name
+XGBoost Regressor
+
+## Example Python code
+import xgboost as xgb
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+import numpy as np
+
+# 1. Load and prepare the data
+housing = fetch_california_housing()
+X, y = housing.data, housing.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# 2. Initialize and train the XGBoost model
+xgbr = xgb.XGBRegressor(objective='reg:squarederror', n_estimators=1000, learning_rate=0.05, max_depth=6, random_state=42)
+xgbr.fit(X_train, y_train)
+
+# 3. Make predictions and evaluate the model
+predictions = xgbr.predict(X_test)
+rmse = np.sqrt(mean_squared_error(y_test, predictions))
+print(f'XGBoost Regressor RMSE: {rmse}')
